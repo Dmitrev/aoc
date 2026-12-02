@@ -18,15 +18,8 @@ fn part1(input: &str) -> usize {
     for char in input.chars() {
         let next_pos = get_color_value(char);
 
-        let distance;
-        if next_pos > current_pos {
-            distance = next_pos - current_pos; 
-        } else {
-            distance = COLORS.len() - (current_pos - next_pos); 
-        }
-
+        total_distance += calc_distance(current_pos, next_pos);
         current_pos = next_pos;
-        total_distance += distance;
     }
 
     total_distance
@@ -71,14 +64,16 @@ fn get_color_value(color: char) -> usize {
     panic!("invalid input");
 }
 
-fn get_bulk_distance(current_pos: usize, next_pos: usize, count: usize) -> usize {
-    if current_pos == next_pos {
-        COLORS.len() * count
-    } else if next_pos > current_pos {
-        (next_pos - current_pos) + (COLORS.len() * (count - 1))
+fn calc_distance(current_pos: usize, next_pos: usize) -> usize {
+    if next_pos > current_pos {
+        next_pos - current_pos
     } else {
-        (COLORS.len() - (current_pos - next_pos)) + (COLORS.len() * (count - 1))
+        COLORS.len() - (current_pos - next_pos)
     }
 }
 
+fn get_bulk_distance(current_pos: usize, next_pos: usize, count: usize) -> usize {
+    let distance = calc_distance(current_pos, next_pos);
+    distance + (COLORS.len() * (count - 1))
+}
 
